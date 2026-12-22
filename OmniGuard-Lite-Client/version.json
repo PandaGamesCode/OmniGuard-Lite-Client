@@ -1,0 +1,6 @@
+{
+  "version": "5.4.0",
+  "minVersion": "5.1.0",
+  "updateUrl": "https://omniguard-lite-client.space-z.ai/",
+  "changelog": "v5.4: Editable folders, update checking, filter tier renaming (Adult Websites/Moderate/Super), export backward compatibility, focus mode child protection fix"
+}

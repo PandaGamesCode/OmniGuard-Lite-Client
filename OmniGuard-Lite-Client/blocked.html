@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Access Blocked - OmniGuard</title>
+  <link rel="stylesheet" href="blocked.css">
+</head>
+<body>
+  <div class="blocked-container">
+    <!-- Animated Shield -->
+    <div class="shield-icon">
+      <svg width="120" height="120" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="60" cy="60" r="58" stroke="#10b981" stroke-width="2" fill="#064e3b" opacity="0.3"/>
+        <path d="M60 14 L98 32 L98 62 Q98 88 60 106 Q22 88 22 62 L22 32 Z" fill="#10b981" opacity="0.9"/>
+        <path d="M60 22 L90 37 L90 58 Q90 82 60 98 Q30 82 30 58 L30 37 Z" fill="#059669"/>
+        <path d="M46 58 L54 66 L74 46" stroke="white" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M60 22 L90 37 L90 46 L60 31 L30 46 L30 37 Z" fill="rgba(255,255,255,0.1)"/>
+      </svg>
+    </div>
+
+    <!-- Heading -->
+    <h1 class="blocked-title">Access Blocked</h1>
+    <p class="blocked-subtitle">OmniGuard has blocked this site</p>
+
+    <!-- Blocked URL - always visible with fallback -->
+    <div class="blocked-url" id="blockedUrl">Loading...</div>
+
+    <!-- Reason - always visible -->
+    <div class="blocked-reason" id="blockedReason">This website is blocked</div>
+
+    <!-- Motivational Quote - always shown -->
+    <div class="motivational-quote" id="motivationalQuote">
+      <div class="quote-icon">💡</div>
+      <p class="quote-text" id="quoteText">Stay focused! Your future self will thank you.</p>
+    </div>
+
+    <!-- Return Button -->
+    <button class="return-btn" id="returnBtn">
+      &larr; Return to Safety
+    </button>
+
+    <!-- Footer -->
+    <div class="blocked-footer">
+      Protected by OmniGuard Lite Client
+    </div>
+  </div>
+
+  <!-- NOTE: Script is in a separate file because MV3 CSP blocks inline scripts! -->
+  <script src="blocked.js"></script>
+</body>
+</html>

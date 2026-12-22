@@ -1,0 +1,165 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+  background: #0a0f0d;
+  color: #e2e8f0;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.blocked-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  padding: 48px 32px;
+  max-width: 520px;
+  width: 100%;
+  text-align: center;
+}
+
+/* Shield Icon */
+.shield-icon {
+  animation: floatUp 0.8s ease-out, pulse 3s ease-in-out infinite;
+}
+
+@keyframes floatUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+}
+
+/* Title */
+.blocked-title {
+  font-size: 32px;
+  font-weight: 800;
+  color: #10b981;
+  letter-spacing: -0.5px;
+  animation: fadeIn 0.6s ease-out 0.2s both;
+}
+
+.blocked-subtitle {
+  font-size: 16px;
+  color: #9ca3af;
+  animation: fadeIn 0.6s ease-out 0.3s both;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Blocked URL - prominent display */
+.blocked-url {
+  padding: 14px 24px;
+  background: #111827;
+  border: 1px solid #1f2937;
+  border-radius: 12px;
+  font-size: 16px;
+  color: #10b981;
+  font-weight: 600;
+  font-family: 'SF Mono', 'Fira Code', monospace;
+  max-width: 100%;
+  word-break: break-all;
+  animation: fadeIn 0.6s ease-out 0.4s both;
+  letter-spacing: 0.5px;
+}
+
+/* Reason */
+.blocked-reason {
+  font-size: 15px;
+  color: #d1d5db;
+  font-weight: 500;
+  padding: 14px 24px;
+  background: rgba(16, 185, 129, 0.08);
+  border: 1px solid rgba(16, 185, 129, 0.15);
+  border-radius: 12px;
+  max-width: 100%;
+  line-height: 1.5;
+  animation: fadeIn 0.6s ease-out 0.5s both;
+}
+
+/* Motivational Quote */
+.motivational-quote {
+  display: none;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 16px 20px;
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.05), rgba(16, 185, 129, 0.1));
+  border: 1px solid rgba(16, 185, 129, 0.15);
+  border-radius: 12px;
+  text-align: left;
+  max-width: 100%;
+  animation: fadeIn 0.6s ease-out 0.6s both;
+}
+
+.quote-icon {
+  font-size: 24px;
+  flex-shrink: 0;
+}
+
+.quote-text {
+  font-size: 14px;
+  color: #10b981;
+  font-style: italic;
+  line-height: 1.5;
+}
+
+/* Return Button */
+.return-btn {
+  padding: 14px 32px;
+  background: #10b981;
+  color: #fff;
+  border: none;
+  border-radius: 12px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  animation: fadeIn 0.6s ease-out 0.7s both;
+}
+
+.return-btn:hover {
+  background: #059669;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(16, 185, 129, 0.3);
+}
+
+.return-btn:active {
+  transform: translateY(0);
+}
+
+/* Footer */
+.blocked-footer {
+  margin-top: 16px;
+  font-size: 12px;
+  color: #4b5563;
+  animation: fadeIn 0.6s ease-out 0.8s both;
+}

@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OmniGuard Lite</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="popup-container">
+    <!-- Header -->
+    <div class="header">
+      <div class="logo-area">
+        <img src="icons/icon48.png" alt="OmniGuard" class="logo-icon">
+        <div>
+          <h1 class="app-title">OmniGuard Lite</h1>
+          <span class="version-text">v5.4 <span class="update-indicator" id="updateIndicator" style="display:none;" title=""></span></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Status Badge -->
+    <div class="status-badge" id="statusBadge">
+      <span class="status-dot" id="statusDot"></span>
+      <span class="status-text" id="statusText">Checking...</span>
+    </div>
+
+    <!-- Focus Mode Active Banner (visible without PIN) -->
+    <div class="focus-banner" id="focusBanner" style="display: none;">
+      <div class="focus-banner-icon">🎯</div>
+      <div class="focus-banner-info">
+        <div class="focus-banner-label">Focus Mode Active</div>
+        <div class="focus-banner-timer" id="focusBannerTimer"></div>
+      </div>
+    </div>
+
+    <!-- Countdown Banner (visible without PIN) -->
+    <div class="countdown-banner" id="countdownBanner" style="display: none;">
+      <span class="countdown-icon">⏳</span>
+      <span class="countdown-info" id="countdownBannerInfo"></span>
+    </div>
+
+    <!-- PIN Setup Flow (first use) -->
+    <div class="pin-section" id="pinSetupSection" style="display: none;">
+      <div class="section-label">Set Up Your PIN</div>
+      <p class="section-description">Create a 4-digit PIN to protect your settings</p>
+      <div class="pin-input-group">
+        <label class="pin-label">New PIN</label>
+        <input type="password" id="newPinInput" class="pin-input" maxlength="4" placeholder="••••" inputmode="numeric" pattern="[0-9]*" autocomplete="off">
+      </div>
+      <div class="pin-input-group">
+        <label class="pin-label">Confirm</label>
+        <input type="password" id="confirmPinInput" class="pin-input" maxlength="4" placeholder="••••" inputmode="numeric" pattern="[0-9]*" autocomplete="off">
+      </div>
+      <div class="pin-feedback" id="setupFeedback"></div>
+      <button class="btn btn-primary" id="setPinBtn" disabled>Set PIN</button>
+    </div>
+
+    <!-- PIN Entry Flow (returning user) -->
+    <div class="pin-section" id="pinEntrySection" style="display: none;">
+      <div class="section-label">Enter PIN to Unlock</div>
+      <div class="pin-input-group">
+        <input type="password" id="pinInput" class="pin-input" maxlength="4" placeholder="••••" inputmode="numeric" pattern="[0-9]*" autocomplete="off">
+        <span class="pin-hint">Enter your 4-digit PIN</span>
+      </div>
+      <div class="pin-feedback" id="pinFeedback"></div>
+
+      <!-- Start Focus Session - visible WITHOUT PIN -->
+      <div class="focus-session-section" id="focusSessionSection">
+        <div class="divider-with-text"><span>or</span></div>
+        <button class="btn btn-focus-start" id="startFocusBtn">
+          🎯 Start Focus Session
+        </button>
+        <button class="btn btn-countdown-entry" id="showCountdownEntryBtn">
+          ⏳ Set Countdown
+        </button>
+      </div>
+    </div>
+
+    <!-- Countdown Entry Panel (from PIN screen) -->
+    <div class="countdown-entry-section" id="countdownEntrySection" style="display: none;">
+      <div class="section-label">Set a Countdown</div>
+      <p class="section-description">Block a site for a set amount of time</p>
+      <input type="text" id="entryCountdownUrl" placeholder="@folder, website, or path like youtube.com/shorts/" class="input-field">
+      <div class="quick-time-row entry-time-row">
+        <button class="quick-time-btn entry-time-btn" data-minutes="15">15m</button>
+        <button class="quick-time-btn entry-time-btn" data-minutes="30">30m</button>
+        <button class="quick-time-btn entry-time-btn" data-minutes="60">60m</button>
+        <input type="number" id="entryCountdownCustomMin" placeholder="Custom" class="input-field small" min="1">
+      </div>
+      <button class="btn btn-primary" id="createEntryCountdown">Create Countdown</button>
+      <button class="btn btn-secondary" id="cancelEntryCountdown">Cancel</button>
+      <div class="pin-feedback" id="entryCountdownFeedback"></div>
+    </div>
+
+    <!-- Focus Duration Picker -->
+    <div class="focus-duration-section" id="focusDurationSection" style="display: none;">
+      <div class="section-label">Choose Focus Duration</div>
+      <div class="duration-grid">
+        <button class="duration-btn" data-minutes="15">15 min</button>
+        <button class="duration-btn" data-minutes="30">30 min</button>
+        <button class="duration-btn" data-minutes="45">45 min</button>
+        <button class="duration-btn" data-minutes="60">60 min</button>
+        <button class="duration-btn" data-minutes="90">90 min</button>
+        <button class="duration-btn" data-minutes="0">Custom</button>
+      </div>
+      <div class="custom-duration" id="customDuration" style="display: none;">
+        <input type="number" id="customMinutes" class="input-field" placeholder="Minutes" min="1" max="480">
+        <button class="btn btn-primary btn-sm" id="startCustomFocusBtn">Start</button>
+      </div>
+      <button class="btn btn-secondary" id="cancelFocusPickBtn">Cancel</button>
+    </div>
+
+    <!-- Unlocked Controls -->
+    <div class="controls-section" id="controlsSection" style="display: none;">
+      <div class="unlock-badge">
+        <span class="check-icon">✓</span> Unlocked
+      </div>
+
+      <!-- Toggle Switch -->
+      <div class="toggle-row">
+        <span class="toggle-label">Protection</span>
+        <label class="toggle-switch">
+          <input type="checkbox" id="activeToggle">
+          <span class="toggle-slider"></span>
+        </label>
+      </div>
+
+      <!-- Quick Stats -->
+      <div class="quick-stats">
+        <div class="stat-item">
+          <span class="stat-value" id="blockedCount">0</span>
+          <span class="stat-label">Blocked</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-value" id="scheduledCount">0</span>
+          <span class="stat-label">Schedules</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-value" id="limitCount">0</span>
+          <span class="stat-label">Limits</span>
+        </div>
+      </div>
+
+      <!-- Focus Mode Info -->
+      <div class="focus-info-card" id="focusInfoCard" style="display: none;">
+        <div class="focus-info-icon">🎯</div>
+        <div class="focus-info-text">
+          <div class="focus-info-label">Focus Mode Active</div>
+          <div class="focus-info-timer" id="focusInfoTimer">--:--</div>
+        </div>
+        <button class="btn btn-sm btn-secondary" id="endFocusBtn">End</button>
+      </div>
+
+      <!-- Active Countdowns -->
+      <div class="countdown-display" id="countdownDisplay" style="display: none;">
+        <div class="countdown-display-label">⏳ Active Countdowns</div>
+        <div id="countdownList" class="countdown-list"></div>
+      </div>
+
+      <!-- Quick Countdown Launcher -->
+      <div class="quick-countdown">
+        <button class="btn btn-outline" id="showCountdownLauncher">⏳ Start Countdown</button>
+      </div>
+      <div class="countdown-launcher" id="countdownLauncher" style="display: none;">
+        <div class="section-label">Quick Countdown</div>
+        <input type="text" id="quickCountdownUrl" placeholder="@folder, website, or path like youtube.com/shorts/" class="input-field">
+        <div class="quick-time-row">
+          <button class="quick-time-btn" data-minutes="15">15m</button>
+          <button class="quick-time-btn" data-minutes="30">30m</button>
+          <button class="quick-time-btn" data-minutes="60">60m</button>
+          <input type="number" id="quickCountdownCustomMin" placeholder="Custom" class="input-field small" min="1">
+        </div>
+        <button class="btn btn-primary" id="startQuickCountdown">Start Countdown</button>
+        <button class="btn btn-secondary" id="cancelQuickCountdown">Cancel</button>
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="action-buttons">
+        <button class="btn btn-primary" id="settingsBtn">
+          <span class="btn-icon">⚙️</span> Settings
+        </button>
+        <button class="btn btn-secondary" id="lockBtn">
+          <span class="btn-icon">🔒</span> Lock
+        </button>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="footer">
+      OmniGuard Lite Client v5.4
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

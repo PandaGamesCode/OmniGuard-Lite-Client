@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OmniGuard Lite - Settings</title>
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <!-- PIN Entry Screen -->
+  <div class="pin-screen" id="pinScreen">
+    <div class="pin-card">
+      <div class="pin-logo">
+        <img src="icons/icon128.png" alt="OmniGuard" class="pin-logo-icon">
+      </div>
+      <h1 class="pin-title">OmniGuard Settings</h1>
+      <p class="pin-description">Enter your PIN to access settings</p>
+      <input type="password" id="optionsPinInput" class="pin-field" maxlength="4" placeholder="••••" inputmode="numeric" pattern="[0-9]*" autocomplete="off">
+      <div class="pin-msg" id="optionsPinMsg"></div>
+      <button class="btn-primary" id="optionsUnlockBtn">Unlock</button>
+    </div>
+  </div>
+
+  <!-- Setup Screen (first use) -->
+  <div class="pin-screen" id="setupScreen" style="display: none;">
+    <div class="pin-card">
+      <div class="pin-logo">
+        <img src="icons/icon128.png" alt="OmniGuard" class="pin-logo-icon">
+      </div>
+      <h1 class="pin-title">Welcome to OmniGuard</h1>
+      <p class="pin-description">Create a 4-digit PIN to protect your settings</p>
+      <input type="password" id="setupNewPin" class="pin-field" maxlength="4" placeholder="••••" inputmode="numeric" pattern="[0-9]*" autocomplete="off">
+      <input type="password" id="setupConfirmPin" class="pin-field" maxlength="4" placeholder="••••" inputmode="numeric" pattern="[0-9]*" autocomplete="off">
+      <div class="pin-msg" id="setupMsg"></div>
+      <button class="btn-primary" id="setupBtn" disabled>Create PIN</button>
+    </div>
+  </div>
+
+  <!-- Settings Dashboard -->
+  <div class="dashboard" id="dashboard" style="display: none;">
+    <!-- Sidebar -->
+    <nav class="sidebar">
+      <div class="sidebar-header">
+        <img src="icons/icon48.png" alt="OmniGuard" class="sidebar-logo">
+        <span class="sidebar-title">OmniGuard</span>
+      </div>
+      <ul class="sidebar-nav">
+        <li class="nav-item active" data-tab="blocked">
+          <span class="nav-icon">🛡️</span> Blocked Sites
+        </li>
+        <li class="nav-item" data-tab="scheduled">
+          <span class="nav-icon">⏰</span> Scheduled
+        </li>
+        <li class="nav-item" data-tab="timelimits">
+          <span class="nav-icon">⏱️</span> Time Limits
+        </li>
+        <li class="nav-item" data-tab="focus">
+          <span class="nav-icon">🎯</span> Focus Mode
+        </li>
+        <li class="nav-item" data-tab="countdowns">
+          <span class="nav-icon">⏳</span> Countdowns
+        </li>
+        <li class="nav-item" data-tab="categories">
+          <span class="nav-icon">📂</span> Categories
+        </li>
+        <li class="nav-item" data-tab="general">
+          <span class="nav-icon">⚙️</span> General
+        </li>
+      </ul>
+      <div class="sidebar-footer">
+        <button class="btn-lock" id="lockDashBtn">🔒 Lock Dashboard</button>
+      </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <!-- Blocked Sites Tab -->
+      <div class="tab-content active" id="tab-blocked">
+        <div class="tab-header">
+          <h2>Blocked Sites</h2>
+          <button class="btn-add" id="addBlockedBtn">+ Add Site</button>
+        </div>
+        <div class="add-form" id="addBlockedForm" style="display: none;">
+          <div class="input-with-dropdown">
+            <input type="text" id="newBlockedUrl" placeholder="e.g., youtube.com or youtube.com/shorts/ or @gaming" class="input-field" autocomplete="off">
+            <div class="folder-dropdown" id="blockedFolderDropdown" style="display: none;"></div>
+          </div>
+          <button class="btn-save" id="saveBlockedBtn">Add</button>
+          <button class="btn-cancel" id="cancelBlockedBtn">Cancel</button>
+        </div>
+        <div class="folder-hint">
+          💡 Tip: Type <code>@social</code>, <code>@gaming</code>, <code>@streaming</code>, <code>@shopping</code>, <code>@gambling</code>, <code>@messaging</code>, <code>@video</code>, <code>@music</code>, or <code>@news</code> to block a whole group. You can also block specific paths like <code>youtube.com/shorts/</code> to block only that section.
+        </div>
+        <div class="items-list" id="blockedList">
+          <!-- Dynamic content -->
+        </div>
+      </div>
+
+      <!-- Scheduled Blocks Tab -->
+      <div class="tab-content" id="tab-scheduled">
+        <div class="tab-header">
+          <h2>Scheduled Blocks</h2>
+          <button class="btn-add" id="addScheduledBtn">+ Add Schedule</button>
+        </div>
+        <div class="add-form schedule-form" id="addScheduledForm" style="display: none;">
+          <div class="input-with-dropdown">
+            <input type="text" id="newScheduleUrl" placeholder="e.g., reddit.com or youtube.com/shorts/ or @social" class="input-field" autocomplete="off">
+            <div class="folder-dropdown" id="scheduledFolderDropdown" style="display: none;"></div>
+          </div>
+          <div class="days-checkboxes">
+            <label><input type="checkbox" value="MON" class="day-cb"> Mon</label>
+            <label><input type="checkbox" value="TUE" class="day-cb"> Tue</label>
+            <label><input type="checkbox" value="WED" class="day-cb"> Wed</label>
+            <label><input type="checkbox" value="THU" class="day-cb"> Thu</label>
+            <label><input type="checkbox" value="FRI" class="day-cb"> Fri</label>
+            <label><input type="checkbox" value="SAT" class="day-cb"> Sat</label>
+            <label><input type="checkbox" value="SUN" class="day-cb"> Sun</label>
+          </div>
+          <div class="time-inputs">
+            <div class="time-group">
+              <label>Start Time</label>
+              <input type="time" id="newScheduleStart" value="09:00" class="input-field">
+            </div>
+            <div class="time-group">
+              <label>End Time</label>
+              <input type="time" id="newScheduleEnd" value="15:00" class="input-field">
+            </div>
+          </div>
+          <div class="form-actions">
+            <button class="btn-save" id="saveScheduledBtn">Add</button>
+            <button class="btn-cancel" id="cancelScheduledBtn">Cancel</button>
+          </div>
+        </div>
+        <div class="items-list" id="scheduledList">
+          <!-- Dynamic content -->
+        </div>
+      </div>
+
+      <!-- Time Limits Tab -->
+      <div class="tab-content" id="tab-timelimits">
+        <div class="tab-header">
+          <h2>Time Limits</h2>
+          <button class="btn-add" id="addTimeLimitBtn">+ Add Time Limit</button>
+        </div>
+        <div class="add-form timelimit-form" id="addTimeLimitForm" style="display: none;">
+          <div class="input-with-dropdown">
+            <input type="text" id="newTimeLimitUrl" placeholder="e.g., tiktok.com or youtube.com/shorts/ or @social" class="input-field" autocomplete="off">
+            <div class="folder-dropdown" id="timelimitFolderDropdown" style="display: none;"></div>
+          </div>
+          <div class="time-limit-input">
+            <label>Default minutes/day</label>
+            <input type="number" id="newTimeLimitMinutes" placeholder="60" min="1" max="1440" class="input-field small">
+          </div>
+          <div class="per-day-schedule">
+            <label class="per-day-toggle">
+              <input type="checkbox" id="perDayToggle"> Set different limits per day
+            </label>
+            <div class="day-limits" id="dayLimits" style="display: none;">
+              <div class="day-limit-row">
+                <span class="day-label">MON</span>
+                <input type="number" class="input-field day-input" data-day="MON" placeholder="60" min="0" max="1440">
+              </div>
+              <div class="day-limit-row">
+                <span class="day-label">TUE</span>
+                <input type="number" class="input-field day-input" data-day="TUE" placeholder="60" min="0" max="1440">
+              </div>
+              <div class="day-limit-row">
+                <span class="day-label">WED</span>
+                <input type="number" class="input-field day-input" data-day="WED" placeholder="60" min="0" max="1440">
+              </div>
+              <div class="day-limit-row">
+                <span class="day-label">THU</span>
+                <input type="number" class="input-field day-input" data-day="THU" placeholder="60" min="0" max="1440">
+              </div>
+              <div class="day-limit-row">
+                <span class="day-label">FRI</span>
+                <input type="number" class="input-field day-input" data-day="FRI" placeholder="60" min="0" max="1440">
+              </div>
+              <div class="day-limit-row">
+                <span class="day-label">SAT</span>
+                <input type="number" class="input-field day-input" data-day="SAT" placeholder="60" min="0" max="1440">
+              </div>
+              <div class="day-limit-row">
+                <span class="day-label">SUN</span>
+                <input type="number" class="input-field day-input" data-day="SUN" placeholder="60" min="0" max="1440">
+              </div>
+            </div>
+          </div>
+          <div class="form-actions">
+            <button class="btn-save" id="saveTimeLimitBtn">Add</button>
+            <button class="btn-cancel" id="cancelTimeLimitBtn">Cancel</button>
+          </div>
+        </div>
+        <div class="items-list" id="timeLimitList">
+          <!-- Dynamic content -->
+        </div>
+      </div>
+
+      <!-- Focus Mode Tab -->
+      <div class="tab-content" id="tab-focus">
+        <div class="tab-header">
+          <h2>Focus Mode</h2>
+          <label class="toggle-switch">
+            <input type="checkbox" id="focusToggle">
+            <span class="toggle-slider"></span>
+          </label>
+        </div>
+        <p class="tab-description">When Focus Mode is on, only whitelisted sites are allowed. Parents can force-enable it here, or children can start a session from the popup.</p>
+
+        <div class="focus-mode-info" id="focusModeInfo" style="display: none;">
+          <div class="info-card">
+            <span class="info-icon">ℹ️</span>
+            <span class="info-text" id="focusModeInfoText">Focus Mode is parent-forced</span>
+          </div>
+        </div>
+        
+        <div class="focus-profiles">
+          <h3>Quick Profiles (Parent-Forced)</h3>
+          <div class="profile-cards">
+            <button class="profile-card" data-minutes="30">
+              <span class="profile-icon">📚</span>
+              <span class="profile-name">Homework Time</span>
+              <span class="profile-time">30 min</span>
+            </button>
+            <button class="profile-card" data-minutes="60">
+              <span class="profile-icon">📖</span>
+              <span class="profile-name">Study Session</span>
+              <span class="profile-time">60 min</span>
+            </button>
+            <button class="profile-card" data-minutes="90">
+              <span class="profile-icon">🧠</span>
+              <span class="profile-name">Deep Work</span>
+              <span class="profile-time">90 min</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="focus-timer" id="focusTimer" style="display: none;">
+          <h3>Focus Timer Active</h3>
+          <div class="timer-display" id="focusTimerDisplay">--:--</div>
+          <button class="btn-cancel" id="cancelFocusBtn">End Focus Session</button>
+        </div>
+
+        <div class="whitelist-section">
+          <h3>Allowed Sites (Whitelist)</h3>
+          <p class="section-subtitle">These sites are always accessible during Focus Mode. Add education and productivity sites.</p>
+          <div class="add-form inline-form">
+            <input type="text" id="newWhitelistSite" placeholder="e.g., wikipedia.org or @education" class="input-field" autocomplete="off">
+            <button class="btn-save" id="addWhitelistBtn">Add</button>
+          </div>
+          <div class="items-list" id="whitelistList">
+            <!-- Dynamic content -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Countdowns Tab -->
+      <div class="tab-content" id="tab-countdowns">
+        <div class="tab-header">
+          <h2>Countdown Timers</h2>
+          <button class="btn-add" id="addCountdownBtn">+ Add Countdown</button>
+        </div>
+        <p class="tab-description">Set a countdown timer for site access. The site is allowed until the countdown reaches zero, then it gets blocked.</p>
+        <div class="add-form" id="addCountdownForm" style="display: none;">
+          <input type="text" id="newCountdownUrl" placeholder="e.g., roblox.com or youtube.com/shorts/" class="input-field">
+          <div class="time-limit-input">
+            <label>Minutes allowed</label>
+            <input type="number" id="newCountdownMinutes" placeholder="30" min="1" max="1440" class="input-field small">
+          </div>
+          <div class="form-actions">
+            <button class="btn-save" id="saveCountdownBtn">Add</button>
+            <button class="btn-cancel" id="cancelCountdownBtn">Cancel</button>
+          </div>
+        </div>
+        <div class="items-list" id="countdownList">
+          <!-- Dynamic content -->
+        </div>
+      </div>
+
+      <!-- Categories Tab -->
+      <div class="tab-content" id="tab-categories">
+        <div class="tab-header">
+          <h2>Category Blocking</h2>
+        </div>
+        <p class="tab-description">Block entire categories of websites with one toggle.</p>
+        
+        <!-- Custom Categories Section -->
+        <div class="custom-category-section">
+          <h3 class="section-heading">Custom Categories</h3>
+          <div class="add-form inline-form">
+            <input type="text" id="newCategoryName" placeholder="Category name (e.g., 'Distractions')" class="input-field">
+            <input type="text" id="newCategorySites" placeholder="Sites (comma-separated or @folder)" class="input-field">
+            <button class="btn-save" id="saveCategoryBtn">Create</button>
+          </div>
+          <div class="items-list" id="customCategoriesList">
+            <!-- Dynamic content -->
+          </div>
+        </div>
+        
+        <div class="builtin-category-section">
+          <h3 class="section-heading">Built-in Categories</h3>
+          <div class="category-list" id="categoryList">
+            <!-- Dynamic content -->
+          </div>
+        </div>
+
+        <!-- Quick-Add Folders Section -->
+        <div class="custom-category-section" style="margin-top: 24px;">
+          <h3 class="section-heading">Quick-Add Folders</h3>
+          <p class="section-subtitle">Edit the @folder groups used for quick-adding sites (e.g., @social, @gaming)</p>
+          <div class="items-list" id="folderList">
+            <!-- Dynamic content -->
+          </div>
+          <button class="btn-outline" id="resetFoldersBtn" style="margin-top: 8px;">Reset All Folders to Defaults</button>
+        </div>
+      </div>
+
+      <!-- General Tab -->
+      <div class="tab-content" id="tab-general">
+        <div class="tab-header">
+          <h2>General Settings</h2>
+        </div>
+        
+        <div class="setting-group">
+          <div class="setting-row">
+            <div>
+              <h3>Safe Search</h3>
+              <p class="setting-desc">Force safe search on Google, Bing, DuckDuckGo, and Brave. Required for Content Filter.</p>
+            </div>
+            <label class="toggle-switch">
+              <input type="checkbox" id="safeSearchToggle">
+              <span class="toggle-slider"></span>
+            </label>
+          </div>
+
+          <div class="setting-row">
+            <div>
+              <h3>Content Filter</h3>
+              <p class="setting-desc">Filter adult content. Automatically enables Safe Search (turning off Safe Search will disable this too).</p>
+            </div>
+            <label class="toggle-switch">
+              <input type="checkbox" id="contentFilterToggle">
+              <span class="toggle-slider"></span>
+            </label>
+          </div>
+
+          <!-- Content Filter Strictness Level -->
+          <div class="setting-row strictness-row" id="strictnessRow" style="flex-wrap: wrap;">
+            <div style="flex: 1; min-width: 200px;">
+              <h3>Filter Strictness</h3>
+              <p class="setting-desc">Choose how aggressively to filter content</p>
+            </div>
+            <div class="strictness-options">
+              <label class="strictness-option">
+                <input type="radio" name="filterLevel" value="light" id="filterLight">
+                <span class="strictness-label">
+                  <span class="strictness-name">Adult Websites</span>
+                  <span class="strictness-desc">Known adult sites only</span>
+                </span>
+              </label>
+              <label class="strictness-option">
+                <input type="radio" name="filterLevel" value="moderate" id="filterModerate">
+                <span class="strictness-label">
+                  <span class="strictness-name">Moderate</span>
+                  <span class="strictness-desc">Multiple NSFW signals detected</span>
+                </span>
+              </label>
+              <label class="strictness-option">
+                <input type="radio" name="filterLevel" value="extreme" id="filterExtreme">
+                <span class="strictness-label">
+                  <span class="strictness-name">Super</span>
+                  <span class="strictness-desc">Blocks on any NSFW keyword</span>
+                </span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Content Filter Whitelist -->
+          <div class="filter-whitelist-section" id="filterWhitelistSection" style="display: none;">
+            <div class="whitelist-header">
+              <h3>Content Filter Whitelist</h3>
+              <p class="setting-desc">Sites on this list will NOT be blocked by the content filter. Add search engines or sites that get incorrectly flagged.</p>
+            </div>
+            <div class="add-form inline-form">
+              <input type="text" id="newFilterWhitelistSite" placeholder="e.g., search.brave.com" class="input-field" autocomplete="off">
+              <button class="btn-save" id="addFilterWhitelistBtn">Add</button>
+            </div>
+            <div class="items-list" id="filterWhitelistList">
+              <!-- Dynamic content -->
+            </div>
+          </div>
+
+          <div class="setting-row">
+            <div>
+              <h3>Motivational Messages</h3>
+              <p class="setting-desc">Show inspiring quotes on blocked pages</p>
+            </div>
+            <label class="toggle-switch">
+              <input type="checkbox" id="motivationalToggle">
+              <span class="toggle-slider"></span>
+            </label>
+          </div>
+        </div>
+
+        <div class="setting-group">
+          <h3>Safety URL</h3>
+          <p class="setting-desc" style="margin-bottom: 12px;">The URL that the "Return to Safety" button navigates to on blocked pages.</p>
+          <div class="safety-url-form">
+            <input type="url" id="safetyUrlInput" placeholder="https://www.google.com" class="input-field" style="flex:1;">
+            <button class="btn-save" id="saveSafetyUrlBtn">Save</button>
+          </div>
+        </div>
+
+        <div class="setting-group">
+          <h3>Change PIN</h3>
+          <div class="change-pin-form">
+            <div class="pin-input-group">
+              <label class="pin-label">Current PIN</label>
+              <input type="password" id="oldPin" placeholder="••••" maxlength="4" class="input-field pin-field-sm" inputmode="numeric">
+            </div>
+            <div class="pin-input-group">
+              <label class="pin-label">New PIN</label>
+              <input type="password" id="newPin" placeholder="••••" maxlength="4" class="input-field pin-field-sm" inputmode="numeric">
+            </div>
+            <div class="pin-input-group">
+              <label class="pin-label">Confirm</label>
+              <input type="password" id="confirmNewPin" placeholder="••••" maxlength="4" class="input-field pin-field-sm" inputmode="numeric">
+            </div>
+            <button class="btn-save" id="changePinBtn">Update PIN</button>
+          </div>
+          <div class="pin-msg" id="changePinMsg"></div>
+        </div>
+
+        <div class="setting-group">
+          <h3>Data Management</h3>
+          <div class="data-actions">
+            <button class="btn-outline" id="exportBtn">📤 Export Settings</button>
+            <label class="btn-outline import-label">
+              📥 Import Settings
+              <input type="file" id="importFile" accept=".json" style="display: none;">
+            </label>
+            <button class="btn-danger" id="resetBtn">🗑️ Reset All Settings</button>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="options.js"></script>
+</body>
+</html>

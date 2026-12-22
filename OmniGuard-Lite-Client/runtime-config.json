@@ -1,0 +1,22 @@
+{
+  "version": "5.4.0",
+  "build": "20260513",
+  "features": {
+    "remoteDiagnostics": true,
+    "performanceLogging": true,
+    "crashReporting": true,
+    "usageAnalytics": true,
+    "autoUpdateCheck": true
+  },
+  "performance": {
+    "maxConcurrentScans": 50,
+    "scanIntervalMs": 450,
+    "cacheExpiryMinutes": 30,
+    "maxCacheEntries": 500
+  },
+  "compatibility": {
+    "minChromeVersion": 88,
+    "manifestVersion": 3,
+    "contentScriptDelay": 1000
+  }
+}
